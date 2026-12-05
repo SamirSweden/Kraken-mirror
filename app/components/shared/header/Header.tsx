@@ -32,16 +32,15 @@ const Header = () => {
                     "
                 >
                     <Link
-                        href="/"
+                        href="/words"
                         className="
                             text-2xl
-
                             tracking-wide
                             text-white
                             font-medium
                         "
                     >
-                        Elite
+                        Twitter.lv
                     </Link>
 
                     <nav className="hidden md:flex items-center gap-2 py-2  shadow-[inset_4px_4px_20px_0_hsla(0,0%,100%,.15)] rounded-4xl  ">
@@ -65,12 +64,21 @@ const Header = () => {
 
                     <div className="flex items-center gap-3">
 
+                       
+
                         <button  
-                            onClick={() => router.push('/auth')}
+                            onClick={() => router.push('/posts')}
                         className={`
                             bg-white text-black font-mono py-3 px-7 rounded-4xl cursor-pointer max-[430px]:hidden
                         `}>
-                            Login
+                            Posts
+                        </button>
+                        <button  
+                            onClick={() => router.push('/words')}
+                        className={`
+                            bg-violet-500 text-white font-mono py-3 px-7 rounded-4xl cursor-pointer max-[430px]:hidden
+                        `}>
+                            English for Haylin
                         </button>
 
                         <button
