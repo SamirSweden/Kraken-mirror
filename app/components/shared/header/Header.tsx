@@ -7,8 +7,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const navItems = [
-    { title: "Check-list", path: "/checklist" },
-    { title: "tokens", path: "/tokens" },
+    { title: "English for Haylin", path: "/words" },
 ];
 
 const Header = () => {
@@ -44,7 +43,7 @@ const Header = () => {
                     </Link>
 
                     <nav className="hidden md:flex items-center gap-2 py-2  shadow-[inset_4px_4px_20px_0_hsla(0,0%,100%,.15)] rounded-4xl  ">
-                        {navItems.map((item) => {
+                        {/* {navItems.map((item) => {
                             const isActive = pathname === item.path;
                             return(
                                 <Link
@@ -59,7 +58,7 @@ const Header = () => {
                                     {item.title}
                                 </Link>
                             )
-                        })}
+                        })} */}
                     </nav>
 
                     <div className="flex items-center gap-3">
