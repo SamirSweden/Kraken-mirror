@@ -1,7 +1,7 @@
 
 const content = {
-    heading: "The popular crypto coins",
-    text: "Explore the most popular crypto coins and make correct investment"
+    heading: "The popular crypto users",
+    text: "Explore the most popular crypto users and make correct investment"
 }
 
 const CheckText = () => {

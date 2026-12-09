@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  assetPrefix: '/checklist',
-  
+    experimental: { goRoutes: true },
+    assetPrefix: '/checklist',
+
 
   images: {
-      domains: ['images.ctfassets.net', 'coin-images.coingecko.com'],
+      domains: ['images.ctfassets.net', 'coin-images.coingecko.com','ethereum.org'],
   }
 };
 
