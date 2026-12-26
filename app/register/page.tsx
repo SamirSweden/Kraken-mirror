@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import {useForm} from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Unbounded } from "next/font/google";
