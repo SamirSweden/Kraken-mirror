@@ -30,9 +30,9 @@ export default function EthBanner() {
               href="https://ethereum.org/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-purple-600"
+              className="inline-flex rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-white/50"
             >
-              Explore Ethereum
+              Explore Prices
             </a>
           </div>
 

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { motion, useScroll } from "motion/react"
 
 export default function Home() {
-    redirect("/words");
+    redirect("/register");
 
 
     // return (

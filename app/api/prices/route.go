@@ -1,71 +1,39 @@
-package prices
+package route
 
-
-
-import(
-	"os"
+import (
 	"net/http"
 	"encoding/json"
 )
 
-
-type Coin struct{
-	Symbol             string `json:"symbol"`
-    LastPrice          string `json:"lastPrice"`
-    PriceChange        string `json:"priceChange"`
-    PriceChangePercent string `json:"priceChangePercent"`
-    HighPrice          string `json:"highPrice"`
-    LowPrice           string `json:"lowPrice"`
-    Volume             string `json:"volume"`
-}
-
-
-
-func GET(w http.ResponseWriter , r *http.Request){
+func GET(w http.ResponseWriter , r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	apiUrl := os.Getenv("WEEX_API")
 
-	if apiUrl == "" {
-		http.Error(w, "WEEX_API is missing", http.StatusInternalServerError)
-		return 
+	req , err := http.NewRequest(http.MethodGet, "https://api.gold-api.com/price/XAU", nil)
+	if err != nil {
+		http.Error(w, "could not make request", http.StatusInternalServerError)
+		return
 	}
 
-	resp , err := http.Get(apiUrl)
+	resp , err := HTTPClient.Do(req)
 	if err != nil {
-		http.Error(w, "could not make request", http.StatusBadGateway)
-		return 
+		http.Error(w, "request error",http.StatusBadGateway)
+		return
 	}
 
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK{
-		http.Error(w, "API returned an error", http.StatusBadGateway)
+	if resp.StatusCode != http.StatusOK {
+		http.Error(w, "api error",http.StatusBadGateway)
 		return
 	}
 
 
-	var coins []Coin
+	var data map[string]interface{}
 
-	err = json.NewDecoder(resp.Body).Decode(&coins)
-	if err != nil {
-		http.Error(w, "JSON decoding failed", http.StatusInternalServerError)
+	if err := json.NewDecoder(resp.Body).Decode(&data);err != nil {
+		http.Error(w, "could not decode",http.StatusInternalServerError)
 		return
 	}
 
-	if len(coins) > 20 {
-		coins = coins[:20]
-	}
-
-	w.WriteHeader(http.StatusOK)
-	json.NewEncoder(w).Encode(coins)
+	json.NewEncoder(w).Encode(data)
 }
-
-
-
-
-
-
-
-
-
-

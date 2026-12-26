@@ -1,7 +1,7 @@
-
 import WordList from "@/app/words/WordList";
 import { words } from "@/data/words";
-import WordNavbar from "@/app/components/shared/header/WordNavbar";
+import Snow from "../components/Snow";
+import Sidebar from "../components/UI/Sidebar";
 
 export const metadata = {
     title: "Для Хайлин💕",
@@ -9,44 +9,31 @@ export const metadata = {
 
 export default function WordsPage() {
     return (
-        <div className="relative min-h-screen overflow-hidden bg-[#09070d] text-white">
+        <div className="relative min-h-screen bg-black text-zinc-50 md:flex">
+            <Snow />
+            <Sidebar />
 
-            <div className="relative z-10">
+            <main className="relative mx-auto w-full min-w-0 max-w-2xl px-4 pb-24 pt-10 text-center sm:px-6 md:pt-20">
+                <h1 className="text-[clamp(2.5rem,10vw,5rem)] font-semibold leading-none tracking-tighter">
+                    For Haylin 💕
+                </h1>
 
-                <WordNavbar />
+                <div aria-hidden className="mt-5 flex justify-center gap-3 text-xl mx-auto  w-fit items-center  rounded-full border border-white/5 bg-white/5 px-6 py-3  shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-md">
+                    <span>❄️</span>
+                    <span>🎄</span>
+                    <span>🎁</span>
+                    <span>🎄</span>
+                    <span>❄️</span>
+                </div>
 
-                <main className="mx-auto max-w-2xl px-6 pb-32 pt-24 text-center">
+                <p className="mb-10 mt-5 text-[17px] text-zinc-400">Сьем ням-нямку</p>
 
-                    <div className="mb-5 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.4em] text-orange-300/70">
-                        <span>✦</span>
-                        Trick or Treat
-                        <span>✦</span>
-                    </div>
-
-                    <h1 className="bg-gradient-to-r from-purple-200 via-white to-orange-200 bg-clip-text text-[clamp(3rem,10vw,5.5rem)] font-light leading-none tracking-tighter text-transparent">
-                        For Haylin 💕
-                        <div className="mb-5 mt-4 flex justify-center gap-3 text-xl opacity-70">
-                            <span>🕯️</span>
-                            <span>🎃</span>
-                            <span>🕸️</span>
-                            <span>🎃</span>
-                            <span>🦇</span>
-                        </div>
-                    </h1>
-
-                    <p className="mb-12 mt-5 text-[17px] text-yellow-500">
-                        {/*Нажми на фразу, чтобы скопировать*/}
-                        Сьем ням-нямку
-                    </p>
-
+                <div className="rounded-xl border border-zinc-800 bg-black/70 p-4 backdrop-blur-md sm:p-6">
                     <WordList words={words} />
+                </div>
 
-                    <p className="mt-16 text-xs tracking-widest text-purple-200/30">
-                        MADE WITH LOVE 🕸️
-                    </p>
-
-                </main>
-            </div>
+                <p className="mt-16 text-xs text-zinc-600">Made with love ❄️</p>
+            </main>
         </div>
     );
 }
